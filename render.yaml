@@ -1,0 +1,28 @@
+services:
+  - type: worker
+    name: apyhub-video-audio-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: APYHUB_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB_NAME
+        value: apyhub_bot
+      - key: ADMIN_IDS
+        sync: false
+      - key: MAX_FILE_SIZE_MB
+        value: "20"
+      - key: APYHUB_TIMEOUT
+        value: "120"
+
+# Note: Render's "worker" service type runs the bot without exposing a
+# public port, which is fine since this bot uses long polling. If you
+# instead deploy this as a "web" service, Render will route traffic to
+# the PORT env var - the bot's built-in health server in bot.py already
+# listens there and replies 200 OK, so either service type works.
